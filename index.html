@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWA रेलवे — आपकी सफलता की पटरी</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060a17',
+                            900: '#0a1128',
+                            800: '#0f172a',
+                            700: '#16223e',
+                        },
+                        matte: '#111111',
+                        gold: {
+                            400: '#f5c542',
+                            500: '#d4af37',
+                            600: '#b59224',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a1128;
+            color: #f8fafc;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+        /* मेटैलिक गोल्ड ग्रेडिएंट टेक्स्ट */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f5c542 0%, #d4af37 50%, #fff1a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* मेटैलिक गोल्ड बटन और बैज */
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f5c542 50%, #b59224 100%);
+        }
+        .card-gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.3s ease;
+        }
+        .card-gold-border:hover {
+            border-color: rgba(245, 197, 66, 0.7);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px -8px rgba(212, 175, 55, 0.22);
+        }
+        /* कस्टम स्क्रॉलबार */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a1128;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-matte">
+
+    <!-- नेविगेशन बार (Header / Navbar) -->
+    <header class="sticky top-0 z-40 bg-matte/90 backdrop-blur-md border-b border-gold-500/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- लोगो और ब्रांड नाम -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gold-gradient flex items-center justify-center shadow-lg shadow-gold-500/20 border-2 border-yellow-200/60 group-hover:scale-105 transition-transform">
+                        <span class="text-matte font-extrabold text-sm sm:text-base tracking-tighter">SWA</span>
+                    </div>
+                    <div>
+                        <div class="text-lg sm:text-xl font-extrabold text-gold-gradient leading-none">SWA रेलवे</div>
+                        <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">आपकी सफलता की पटरी</div>
+                    </div>
+                </a>
+
+                <!-- डेस्कटॉप नेविगेशन लिंक -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+                    <a href="#home" class="hover:text-gold-400 transition-colors">होम</a>
+                    <a href="#study-material" class="hover:text-gold-400 transition-colors">स्टडी मटेरियल (PDF)</a>
+                    <a href="#practice" class="hover:text-gold-400 transition-colors">प्रैक्टिस सेट</a>
+                    <a href="#about" class="hover:text-gold-400 transition-colors">हमारे बारे में</a>
+                    <a href="#connect" class="px-4 py-2 rounded-full bg-gold-gradient text-matte font-bold hover:opacity-95 transition-opacity shadow-md shadow-gold-500/20">
+                        जुड़ें
+                    </a>
+                </nav>
+
+                <!-- मोबाइल मेनू बटन -->
+                <button id="mobile-menu-btn" aria-label="मेनू खोलें" class="md:hidden p-2 rounded-lg text-gold-400 border border-gold-500/30 hover:bg-navy-800">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- मोबाइल ड्रॉपडाउन मेनू -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-b border-gold-500/25 px-4 pt-2 pb-4 space-y-2 text-sm">
+            <a href="#home" class="block py-2 px-3 rounded-lg hover:bg-navy-800 hover:text-gold-400 mobile-link">होम</a>
+            <a href="#study-material" class="block py-2 px-3 rounded-lg hover:bg-navy-800 hover:text-gold-400 mobile-link">स्टडी मटेरियल (PDF)</a>
+            <a href="#practice" class="block py-2 px-3 rounded-lg hover:bg-navy-800 hover:text-gold-400 mobile-link">प्रैक्टिस सेट</a>
+            <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-navy-800 hover:text-gold-400 mobile-link">हमारे बारे में</a>
+            <a href="#connect" class="block py-2 px-3 rounded-lg bg-gold-gradient text-matte font-bold text-center mobile-link">जुड़ें</a>
+        </div>
+    </header>
+
+    <!-- मुख्य हीरो सेक्शन (Hero Section) -->
+    <section id="home" class="relative overflow-hidden py-16 sm:py-24 lg:py-28 bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800">
+        <!-- सजावटी गोल्ड ग्लो -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-matte/80 border border-gold-500/40 text-gold-400 text-xs sm:text-sm font-medium mb-6">
+                <i class="fa-solid fa-train"></i>
+                <span>RRB NTPC • Group D • RPF • SSC</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                <span class="text-gold-gradient">SWA रेलवे</span> — <span class="text-white">आपकी सफलता की पटरी</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-10">
+                RRB NTPC, Group D, RPF और SSC परीक्षाओं के लिए सरल हिंदी नोट्स, PDF और प्रैक्टिस सेट।
+            </p>
+
+            <!-- दो मुख्य CTA बटन -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#study-material" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navy-700 border border-gold-500/50 text-white font-semibold hover:bg-navy-800 hover:border-gold-400 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-gold-400"></i>
+                    <span>नोट्स और PDF देखें</span>
+                </a>
+                <a href="https://t.me/swarailway" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gold-gradient text-matte font-bold hover:opacity-95 transition-all shadow-lg shadow-gold-500/25 flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-telegram text-lg"></i>
+                    <span>टेलीग्राम से जुड़ें</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- स्टडी मटेरियल / PDF नोट्स सेक्शन -->
+    <section id="study-material" class="py-16 sm:py-20 bg-navy-900 border-t border-gold-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+                        स्टडी मटेरियल <span class="text-gold-400">(PDF नोट्स)</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base">
+                        अपनी परीक्षा की तैयारी के लिए विषय के अनुसार नोट्स चुनें और डाउनलोड करें।
+                    </p>
+                </div>
+
+                <!-- विषय फ़िल्टर बटन -->
+                <div class="flex flex-wrap gap-2" id="filter-buttons">
+                    <button data-filter="सभी" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gold-gradient text-matte transition-all">सभी</button>
+                    <button data-filter="गणित" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-matte text-slate-200 border border-gold-500/30 hover:border-gold-400 transition-all">गणित</button>
+                    <button data-filter="विज्ञान" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-matte text-slate-200 border border-gold-500/30 hover:border-gold-400 transition-all">विज्ञान</button>
+                    <button data-filter="इतिहास" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-matte text-slate-200 border border-gold-500/30 hover:border-gold-400 transition-all">इतिहास</button>
+                </div>
+            </div>
+
+            <!-- PDF कार्ड ग्रिड -->
+            <div id="pdf-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- JavaScript द्वारा यहाँ कार्ड लोड किए जाएँगे -->
+            </div>
+        </div>
+    </section>
+
+    <!-- प्रैक्टिस सेट और त्वरित लिंक सेक्शन -->
+    <section id="practice" class="py-16 sm:py-20 bg-navy-950 border-t border-gold-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">
+                    प्रैक्टिस सेट और <span class="text-gold-400">त्वरित लिंक</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    रोज़ाना अभ्यास से अपनी गति और सटीकता बढ़ाएँ।
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- कार्ड 1: दैनिक मॉक टेस्ट -->
+                <div class="bg-matte rounded-2xl p-6 card-gold-border flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-navy-800 border border-gold-500/30 flex items-center justify-center text-gold-400 text-xl mb-4">
+                            <i class="fa-solid fa-stopwatch"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">दैनिक मॉक टेस्ट</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            नवीनतम रेलवे पैटर्न पर आधारित रोज़ाना ऑनलाइन टेस्ट और त्वरित स्कोर विश्लेषण।
+                        </p>
+                    </div>
+                    <button onclick="openInfoModal('दैनिक मॉक टेस्ट', 'टेलीग्राम चैनल पर रोज़ रात 8 बजे नया मॉक टेस्ट क्विज़ शुरू होता है। जुड़कर तुरंत अभ्यास शुरू करें।', 'https://t.me/swarailway')" class="w-full py-2.5 rounded-xl bg-navy-800 border border-gold-500/40 text-gold-400 font-semibold hover:bg-gold-gradient hover:text-matte transition-all">
+                        टेस्ट शुरू करें
+                    </button>
+                </div>
+
+                <!-- कार्ड 2: पिछले वर्षों के पेपर -->
+                <div class="bg-matte rounded-2xl p-6 card-gold-border flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-navy-800 border border-gold-500/30 flex items-center justify-center text-gold-400 text-xl mb-4">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">पिछले वर्षों के पेपर (PYQ)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            RRB NTPC, Group D और RPF की पिछली परीक्षाओं के हल किए गए प्रश्न पत्र हिंदी में।
+                        </p>
+                    </div>
+                    <button onclick="openInfoModal('पिछले वर्षों के पेपर', 'हमारे स्टडी मटेरियल सेक्शन और टेलीग्राम लाइब्रेरी में 2018 से 2025 तक के सभी महत्वपूर्ण प्रश्न पत्र उपलब्ध हैं।', '#study-material')" class="w-full py-2.5 rounded-xl bg-navy-800 border border-gold-500/40 text-gold-400 font-semibold hover:bg-gold-gradient hover:text-matte transition-all">
+                        पेपर देखें
+                    </button>
+                </div>
+
+                <!-- कार्ड 3: यूट्यूब वीडियो लेक्चर -->
+                <div class="bg-matte rounded-2xl p-6 card-gold-border flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-navy-800 border border-gold-500/30 flex items-center justify-center text-red-500 text-xl mb-4">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">यूट्यूब वीडियो लेक्चर</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            गणित की शॉर्ट ट्रिक्स, विज्ञान के आसान कॉन्सेप्ट और इतिहास की पूरी कहानी।
+                        </p>
+                    </div>
+                    <a href="https://youtube.com/@swarailway" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-gold-gradient text-matte font-bold text-center hover:opacity-95 transition-all block">
+                        वीडियो देखें
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- हमारे बारे में सेक्शन -->
+    <section id="about" class="py-16 bg-navy-900 border-t border-gold-500/15">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-matte/90 rounded-2xl p-6 sm:p-10 card-gold-border text-center">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">
+                    <span class="text-gold-400">SWA रेलवे</span> के बारे में
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
+                    SWA रेलवे का उद्देश्य भारतीय रेलवे (RRB NTPC, Group D, RPF) और SSC परीक्षाओं की तैयारी कर रहे छात्रों को सरल हिंदी भाषा में सटीक नोट्स, अपडेटेड PDF और बेहतर मार्गदर्शन उपलब्ध कराना है—वो भी बिना किसी जटिलता के।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- फ़ुटर (Footer) -->
+    <footer id="connect" class="mt-auto bg-matte border-t border-gold-500/25 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold-gradient flex items-center justify-center text-matte font-extrabold text-sm">
+                        SWA
+                    </div>
+                    <div>
+                        <div class="text-lg font-bold text-gold-gradient">SWA रेलवे</div>
+                        <div class="text-xs text-slate-400">आपकी सफलता की पटरी</div>
+                    </div>
+                </div>
+
+                <!-- सोशल लिंक -->
+                <div class="flex items-center gap-4">
+                    <a href="https://youtube.com/@swarailway" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-900 border border-slate-700 hover:border-red-500 text-slate-200 hover:text-white text-sm transition-all">
+                        <i class="fa-brands fa-youtube text-red-500 text-lg"></i>
+                        <span>यूट्यूब चैनल</span>
+                    </a>
+                    <a href="https://t.me/swarailway" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-900 border border-slate-700 hover:border-sky-400 text-slate-200 hover:text-white text-sm transition-all">
+                        <i class="fa-brands fa-telegram text-sky-400 text-lg"></i>
+                        <span>टेलीग्राम चैनल</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+                <p>© 2026 SWA रेलवे | सभी अधिकार सुरक्षित।</p>
+                <!-- एडमिन मोड बटन -->
+                <button id="open-admin-btn" class="inline-flex items-center gap-2 text-gold-400 hover:text-yellow-300 font-medium transition-colors">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>नया PDF जोड़ें (एडमिन मोड)</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- फ़्लोटिंग एडमिन बटन (मोबाइल और डेस्कटॉप पर आसानी से दिखने के लिए) -->
+    <button id="floating-admin-btn" title="नया PDF जोड़ें (एडमिन मोड)" class="fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-gold-gradient text-matte shadow-xl shadow-gold-500/30 flex items-center justify-center hover:scale-105 transition-transform">
+        <i class="fa-solid fa-plus text-lg"></i>
+    </button>
+
+    <!-- मोडल 1: नया PDF जोड़ने का एडमिन फ़ॉर्म -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-navy-900 border border-gold-500/50 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-xl font-bold text-gold-400 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>नया PDF जोड़ें (एडमिन मोड)</span>
+                </h3>
+                <button id="close-admin-btn" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="add-pdf-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">PDF का शीर्षक</label>
+                    <input type="text" id="pdf-title" required placeholder="उदाहरण: समय और कार्य (Time & Work)" class="w-full px-3.5 py-2.5 rounded-xl bg-matte border border-slate-700 text-white focus:outline-none focus:border-gold-400 text-sm">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1">विषय</label>
+                        <select id="pdf-subject" class="w-full px-3 py-2.5 rounded-xl bg-matte border border-slate-700 text-white focus:outline-none focus:border-gold-400 text-sm">
+                            <option value="गणित">गणित</option>
+                            <option value="विज्ञान">विज्ञान</option>
+                            <option value="इतिहास">इतिहास</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1">परीक्षा टैग</label>
+                        <input type="text" id="pdf-exam" required placeholder="उदा. RRB NTPC / Group D" class="w-full px-3.5 py-2.5 rounded-xl bg-matte border border-slate-700 text-white focus:outline-none focus:border-gold-400 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">संक्षिप्त विवरण</label>
+                    <textarea id="pdf-desc" rows="2" required placeholder="इस PDF में क्या शामिल है?" class="w-full px-3.5 py-2.5 rounded-xl bg-matte border border-slate-700 text-white focus:outline-none focus:border-gold-400 text-sm"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">गूगल ड्राइव लिंक</label>
+                    <input type="url" id="pdf-link" required placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-matte border border-slate-700 text-white focus:outline-none focus:border-gold-400 text-sm">
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gold-gradient text-matte font-bold hover:opacity-95 transition-opacity">
+                    वेबसाइट पर जोड़ें
+                </button>
+            </form>
+            <p class="text-[11px] text-slate-400 mt-3 text-center">
+                * यह डेमो आपके ब्राउज़र के LocalStorage में डेटा सेव करता है।
+            </p>
+        </div>
+    </div>
+
+    <!-- मोडल 2: सूचना / प्रिव्यू मोडल -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-navy-900 border border-gold-500/40 rounded-2xl w-full max-w-sm p-6 text-center shadow-2xl">
+            <div class="w-12 h-12 mx-auto rounded-full bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <h3 id="info-modal-title" class="text-lg font-bold text-white mb-2"></h3>
+            <p id="info-modal-desc" class="text-sm text-slate-300 mb-6 leading-relaxed"></p>
+            <div class="flex gap-3">
+                <button onclick="closeInfoModal()" class="flex-1 py-2.5 rounded-xl bg-matte border border-slate-700 text-slate-200 text-sm font-medium hover:bg-slate-800">
+                    बंद करें
+                </button>
+                <a id="info-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-gold-gradient text-matte text-sm font-bold flex items-center justify-center">
+                    आगे बढ़ें
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- टोस्ट नोटिफिकेशन (बिना alert() के) -->
+    <div id="toast" class="hidden fixed top-20 right-4 z-50 bg-matte border border-gold-500 text-gold-400 px-5 py-3 rounded-xl shadow-2xl text-sm font-medium flex items-center gap-2">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toast-text">सफलतापूर्वक जोड़ा गया!</span>
+    </div>
+
+    <script>
+        // डिफ़ॉल्ट PDF नोट्स डेटा
+        const defaultPdfs = [
+            {
+                id: 1,
+                title: "प्रतिशत (Percentage)",
+                subject: "गणित",
+                exam: "RRB NTPC / Group D",
+                desc: "बेसिक से एडवांस तक सभी शॉर्ट ट्रिक्स और महत्वपूर्ण हल किए गए प्रश्न।",
+                link: "https://drive.google.com/"
+            },
+            {
+                id: 2,
+                title: "लाभ एवं हानि (Profit & Loss)",
+                subject: "गणित",
+                exam: "RPF / SSC",
+                desc: "डिस्काउंट, क्रय-विक्रय मूल्य और परीक्षाओं में बार-बार पूछे जाने वाले सवाल।",
+                link: "https://drive.google.com/"
+            },
+            {
+                id: 3,
+                title: "रक्त (Blood)",
+                subject: "विज्ञान",
+                exam: "RRB Group D / NTPC",
+                desc: "रक्त समूह, RBC, WBC, प्लेटलेट्स और परिसंचरण तंत्र के संपूर्ण हिंदी नोट्स।",
+                link: "https://drive.google.com/"
+            },
+            {
+                id: 4,
+                title: "सिंधु घाटी सभ्यता",
+                subject: "इतिहास",
+                exam: "RRB NTPC / SSC",
+                desc: "हड़प्पा, मोहनजोदड़ो, प्रमुख स्थल, खोजकर्ता और महत्वपूर्ण तथ्य।",
+                link: "https://drive.google.com/"
+            },
+            {
+                id: 5,
+                title: "प्रागैतिहासिक काल",
+                subject: "इतिहास",
+                exam: "Group D / RPF",
+                desc: "पाषाण काल, ताम्र पाषाण युग और प्रारंभिक मानव इतिहास का सरल सार।",
+                link: "https://drive.google.com/"
+            },
+            {
+                id: 6,
+                title: "1857 की क्रांति",
+                subject: "इतिहास",
+                exam: "RRB NTPC / SSC",
+                desc: "क्रांति के कारण, प्रमुख नेतृत्वकर्ता, केंद्र और परीक्षापयोगी प्रश्नोत्तर।",
+                link: "https://drive.google.com/"
+            }
+        ];
+
+        // localStorage से डेटा लोड करें
+        function loadPdfs() {
+            try {
+                const saved = localStorage.getItem('swa_railway_pdfs');
+                return saved ? JSON.parse(saved) : defaultPdfs;
+            } catch (e) {
+                return defaultPdfs;
+            }
+        }
+
+        let pdfList = loadPdfs();
+        let activeFilter = "सभी";
+
+        // PDF कार्ड रेंडर करने का फ़ंक्शन
+        function renderPdfs() {
+            const grid = document.getElementById('pdf-grid');
+            const filtered = activeFilter === "सभी"
+                ? pdfList
+                : pdfList.filter(item => item.subject === activeFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-matte rounded-2xl border border-gold-500/20">
+                        <p class="text-slate-400">इस विषय में अभी कोई PDF उपलब्ध नहीं है।</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(pdf => `
+                <article class="bg-matte rounded-2xl p-6 card-gold-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-xs font-semibold">
+                                ${pdf.exam}
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">${pdf.subject}</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2 flex items-start gap-2.5">
+                            <i class="fa-solid fa-file-pdf text-gold-400 mt-1 shrink-0"></i>
+                            <span>${pdf.title}</span>
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                            ${pdf.desc}
+                        </p>
+                    </div>
+                    <a href="${pdf.link}" target="_blank" rel="noopener noreferrer"
+                       class="w-full py-2.5 px-4 rounded-xl bg-navy-800 border border-gold-500/40 text-gold-400 font-semibold text-sm hover:bg-gold-gradient hover:text-matte transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>PDF डाउनलोड / देखें</span>
+                    </a>
+                </article>
+            `).join('');
+        }
+
+        // विषय फ़िल्टर बटन लॉजिक
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.dataset.filter;
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = "filter-btn px-4 py-2 rounded-full text-sm font-medium bg-matte text-slate-200 border border-gold-500/30 hover:border-gold-400 transition-all";
+                });
+                btn.className = "filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gold-gradient text-matte transition-all";
+                renderPdfs();
+            });
+        });
+
+        // मोबाइल मेनू टॉगल
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // एडमिन मोडल कंट्रोल
+        const adminModal = document.getElementById('admin-modal');
+        const openAdmin = () => adminModal.classList.remove('hidden');
+        const closeAdmin = () => adminModal.classList.add('hidden');
+
+        document.getElementById('open-admin-btn').addEventListener('click', openAdmin);
+        document.getElementById('floating-admin-btn').addEventListener('click', openAdmin);
+        document.getElementById('close-admin-btn').addEventListener('click', closeAdmin);
+
+        // नया PDF जोड़ना
+        document.getElementById('add-pdf-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newPdf = {
+                id: Date.now(),
+                title: document.getElementById('pdf-title').value.trim(),
+                subject: document.getElementById('pdf-subject').value,
+                exam: document.getElementById('pdf-exam').value.trim(),
+                desc: document.getElementById('pdf-desc').value.trim(),
+                link: document.getElementById('pdf-link').value.trim()
+            };
+            pdfList.unshift(newPdf);
+            try {
+                localStorage.setItem('swa_railway_pdfs', JSON.stringify(pdfList));
+            } catch (err) {
+                console.error("Storage error", err);
+            }
+            e.target.reset();
+            closeAdmin();
+            renderPdfs();
+            showToast("नया PDF सफलतापूर्वक जोड़ दिया गया!");
+            document.getElementById('study-material').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // इन्फो मोडल
+        function openInfoModal(title, desc, link) {
+            document.getElementById('info-modal-title').textContent = title;
+            document.getElementById('info-modal-desc').textContent = desc;
+            const linkEl = document.getElementById('info-modal-link');
+            linkEl.href = link;
+            if (link.startsWith('#')) {
+                linkEl.removeAttribute('target');
+                linkEl.onclick = closeInfoModal;
+            } else {
+                linkEl.setAttribute('target', '_blank');
+                linkEl.onclick = null;
+            }
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        // टोस्ट नोटिफिकेशन
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // प्रारंभिक लोड
+        renderPdfs();
+    </script>
+</body>
+</html>
